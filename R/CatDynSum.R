@@ -26,6 +26,10 @@ function(x, season, method, partial=TRUE)
          {
           res         <- data.frame(matrix(0,nrow=length(x),ncol=12+3*maxP+7))
          }
+       if (!partial & all(sapply(1:length(x), function(u) x[[u]]$Model[[method[u]]]$Type) < 0)) 
+         {      
+          res         <- data.frame(matrix(0, nrow=length(x),ncol=12+3*maxP+7))
+         }
        res$X1      <- fleet.name
        res$X2      <- effort.unit
        res$X3      <- rep(season,length(x))
